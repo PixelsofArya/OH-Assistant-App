@@ -1,0 +1,46 @@
+appId: com.ohassistant.app
+productName: OH Assistant
+copyright: "Copyright © 2026"
+
+directories:
+  buildResources: build
+
+files:
+  - 'build/**/*'
+  - '!**/.vscode/*'
+  - '!src/*'
+  - '!electron.vite.config.{js,ts,mjs,cjs}'
+  - '!{.eslintcache,eslint.config.mjs,.prettierignore,.prettierrc.yaml,dev-app-update.yml,CHANGELOG.md,README.md}'
+  - '!{.env,.env.*,.npmrc,pnpm-lock.yaml}'
+
+asarUnpack:
+  - resources/**
+
+win:
+  executableName: OH-Assistant
+  icon: ./build/icon.ico
+
+nsis:
+  artifactName: ${name}-${version}-setup.${ext}
+  shortcutName: ${productName}
+  uninstallDisplayName: ${productName}
+  createDesktopShortcut: always
+  deleteAppDataOnUninstall: true
+  include: "installer.nsh"
+  
+  # --- WIZARD CONFIGURATION ---
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  
+  # --- CUSTOM GRAPHICS ---
+  installerIcon: "./build/icon.ico"
+  uninstallerIcon: "./build/icon.ico"
+  installerSidebar: "installerSidebar.bmp"
+  uninstallerSidebar: "installerSidebar.bmp"
+  installerHeader: "installerHeader.bmp"
+
+# --- AUTO UPDATER CONFIGURATION ---
+publish:
+  - provider: github
+    owner: "PixelsofArya"
+    repo: "OH-Assistant-App"

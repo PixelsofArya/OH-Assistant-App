@@ -1,0 +1,271 @@
+[
+  {
+    "gunName": "PDW90",
+    "category": "SMG",
+    "gunThumbnail": "MetaBuilds/guns/PDW90.webp",
+    "builds": [
+      {
+        "id": "pdw90-1hp-v1",
+        "buildName": "PDW90 1HP V1 Build",
+        "thumbnail": "MetaBuilds/guns/PDW90.webp",
+        "weapons": [
+          { "name": "PDW90", "slot": "Primary", "image": "https://placehold.co/100x100/1f1f27/FFFFFF/png?text=PDW90" },
+          { "name": "S870", "slot": "Secondary", "image": "https://placehold.co/100x100/1f1f27/FFFFFF/png?text=S870" },
+          { "name": "Kukri", "slot": "Melee", "image": "https://placehold.co/100x100/1f1f27/FFFFFF/png?text=Kukri" }
+        ],
+        "armor": [
+          { "name": "Savior Hat", "slot": "Helmet", "image": "https://placehold.co/100x100/1f1f27/FFFFFF/png?text=Hat" },
+          { "name": "Lonewolf Mask", "slot": "Mask", "image": "https://placehold.co/100x100/1f1f27/FFFFFF/png?text=Mask" },
+          { "name": "Lonewolf Jacket", "slot": "Top", "image": "https://placehold.co/100x100/1f1f27/FFFFFF/png?text=Jacket" },
+          { "name": "Savior Pants", "slot": "Bottom", "image": "https://placehold.co/100x100/1f1f27/FFFFFF/png?text=Pants" },
+          { "name": "Savior Gloves", "slot": "Gloves", "image": "https://placehold.co/100x100/1f1f27/FFFFFF/png?text=Gloves" },
+          { "name": "Tracker Boots", "slot": "Shoes", "image": "https://placehold.co/100x100/1f1f27/FFFFFF/png?text=Boots" }
+        ],
+        "mods": [
+          { "name": "Vulnerability Amp", "slot": "PDW90", "image": "https://placehold.co/100x100/1f1f27/FFFFFF/png?text=Mod" },
+          { "name": "Fateful Strike", "slot": "Helmet", "image": "https://placehold.co/100x100/1f1f27/FFFFFF/png?text=Mod" }
+        ],
+        "calibration": [
+          { "name": "SMG Heavy Style", "slot": "Heavy Style w/ Crit", "image": "https://placehold.co/100x100/1f1f27/FFFFFF/png?text=Calib" }
+        ],
+        "videoGuide": {
+          "thumbnail": "https://placehold.co/300x170/1f1f27/FFFFFF/png?text=YouTube+Thumbnail",
+          "url": "https://youtube.com"
+        }
+      },
+      {
+        "id": "pdw90-1hp-v2",
+        "buildName": "PDW90 1HP V2 Build",
+        "thumbnail": "https://placehold.co/400x200/1a1a24/FFFFFF/png?text=1HP+V2+Build",
+        "weapons": [
+          { "name": "PDW90", "slot": "Primary", "image": "https://placehold.co/100x100/1f1f27/FFFFFF/png?text=PDW90" }
+        ],
+        "armor": [
+          { "name": "Renegade Hat", "slot": "Helmet", "image": "https://placehold.co/100x100/1f1f27/FFFFFF/png?text=Hat" }
+        ],
+        "mods": [
+          { "name": "Crit Amplifier", "slot": "Gloves", "image": "https://placehold.co/100x100/1f1f27/FFFFFF/png?text=Mod" }
+        ],
+        "calibration": [
+          { "name": "Rapid Fire Style", "slot": "Rapid Style", "image": "https://placehold.co/100x100/1f1f27/FFFFFF/png?text=Calib" }
+        ],
+        "videoGuide": null
+      }
+    ]
+  },
+  {
+  "gunName": "TEC9",
+  "category": "SMG",
+  "gunThumbnail": "Meta Builds/Guns/TEC9.webp",
+  "builds": [
+    {
+      "id": "TEC9-V1",
+      "buildName": "TEC9 V1",
+      "thumbnail": "",
+      "weapons": [
+        {
+          "name": "TEC9",
+          "image": "MetaBuilds/guns/TEC9.webp",
+          "slot": "Main"
+        },
+        {
+          "name": "AWS338-Bullseye",
+          "image": "MetaBuilds/guns/AWS338-Bullseye.webp",
+          "slot": "Secondary"
+        },
+        {
+          "name": "Kukri",
+          "image": "MetaBuilds/guns/Kukri.webp",
+          "slot": "Melee"
+        }
+      ],
+      "armor": [
+        {
+          "name": "Shelterer-Hat",
+          "image": "MetaBuilds/armours/Shelterer-Hat.webp",
+          "slot": "Helmet"
+        },
+        {
+          "name": "Shelterer-Mask",
+          "image": "MetaBuilds/armours/Shelterer-Mask.webp",
+          "slot": "Mask"
+        },
+        {
+          "name": "Savior-Jacket",
+          "image": "MetaBuilds/armours/Savior-Jacket.webp",
+          "slot": "Top"
+        },
+        {
+          "name": "Savior-Pants",
+          "image": "MetaBuilds/armours/Savior-Pants.webp",
+          "slot": "Pants"
+        },
+        {
+          "name": "Savior-Gloves",
+          "image": "MetaBuilds/armours/Savior-Gloves.webp",
+          "slot": "Gloves"
+        },
+        {
+          "name": "Cowboy-Boots",
+          "image": "MetaBuilds/armours/Cowboy-Boots.webp",
+          "slot": "Boots"
+        }
+      ],
+      "mods": [
+        {
+          "name": "Durable Territory",
+          "image": "MetaBuilds/mods/Fortress-Warfare.webp",
+          "slot": "Main"
+        },
+        {
+          "name": "vulnerability Amplifier",
+          "image": "MetaBuilds/mods/Bullseye.webp",
+          "slot": "Secondary"
+        },
+        {
+          "name": "Weapon Symphony",
+          "image": "MetaBuilds/mods/Crescent.webp",
+          "slot": "Helmet"
+        },
+        {
+          "name": "Unbreakable",
+          "image": "MetaBuilds/mods/Fortress-Warfare.webp",
+          "slot": "Mask"
+        },
+        {
+          "name": "Rejuvenating",
+          "image": "MetaBuilds/mods/Lunar.webp",
+          "slot": "Top"
+        },
+        {
+          "name": "Deadshot",
+          "image": "MetaBuilds/mods/Resonance-Deviant-Energy.webp",
+          "slot": "Pants"
+        },
+        {
+          "name": "Crit Amplifier",
+          "image": "MetaBuilds/mods/Resonance-Deviant-Energy.webp",
+          "slot": "Pants"
+        },
+        {
+          "name": "Rush Hour",
+          "image": "MetaBuilds/mods/Downstar.webp",
+          "slot": "Pants"
+        }
+      ],
+      "calibration": [
+        {
+          "name": "SMG",
+          "image": "MetaBuilds/calibration/SMG.webp",
+          "slot": "Main",
+          "description": "Heavy style with Crit rate"
+        }
+      ]
+    },
+    {
+      "id": "TEC9-V2",
+      "buildName": "TEC9 V2",
+      "thumbnail": "",
+      "weapons": [
+        {
+          "name": "TEC9",
+          "image": "MetaBuilds/guns/TEC9.webp",
+          "slot": "Main"
+        },
+        {
+          "name": "AWS338-Bullseye",
+          "image": "MetaBuilds/guns/AWS338-Bullseye.webp",
+          "slot": "Secondary"
+        },
+        {
+          "name": "Kukri",
+          "image": "MetaBuilds/guns/Kukri.webp",
+          "slot": "Melee"
+        }
+      ],
+      "armor": [
+        {
+          "name": "Shelterer-Hat",
+          "image": "MetaBuilds/armours/Shelterer-Hat.webp",
+          "slot": "Helmet"
+        },
+        {
+          "name": "Shelterer-Mask",
+          "image": "MetaBuilds/armours/Shelterer-Mask.webp",
+          "slot": "Mask"
+        },
+        {
+          "name": "Savior-Jacket",
+          "image": "MetaBuilds/armours/Savior-Jacket.webp",
+          "slot": "Top"
+        },
+        {
+          "name": "Savior-Pants",
+          "image": "MetaBuilds/armours/Savior-Pants.webp",
+          "slot": "Pants"
+        },
+        {
+          "name": "Savior-Gloves",
+          "image": "MetaBuilds/armours/Savior-Gloves.webp",
+          "slot": "Gloves"
+        },
+        {
+          "name": "Cowboy-Boots",
+          "image": "MetaBuilds/armours/Cowboy-Boots.webp",
+          "slot": "Boots"
+        }
+      ],
+      "mods": [
+        {
+          "name": "Durable Territory",
+          "image": "MetaBuilds/mods/Fortress-Warfare.webp",
+          "slot": "Main"
+        },
+        {
+          "name": "vulnerability Amplifier",
+          "image": "MetaBuilds/mods/Bullseye.webp",
+          "slot": "Secondary"
+        },
+        {
+          "name": "Weapon Symphony",
+          "image": "MetaBuilds/mods/Crescent.webp",
+          "slot": "Helmet"
+        },
+        {
+          "name": "Unbreakable",
+          "image": "MetaBuilds/mods/Fortress-Warfare.webp",
+          "slot": "Mask"
+        },
+        {
+          "name": "Rejuvenating",
+          "image": "MetaBuilds/mods/Lunar.webp",
+          "slot": "Top"
+        },
+        {
+          "name": "Deadshot",
+          "image": "MetaBuilds/mods/Resonance-Deviant-Energy.webp",
+          "slot": "Pants"
+        },
+        {
+          "name": "Crit Amplifier",
+          "image": "MetaBuilds/mods/Resonance-Deviant-Energy.webp",
+          "slot": "Pants"
+        },
+        {
+          "name": "Rush Hour",
+          "image": "MetaBuilds/mods/Downstar.webp",
+          "slot": "Pants"
+        }
+      ],
+      "calibration": [
+        {
+          "name": "SMG",
+          "image": "MetaBuilds/calibration/SMG.webp",
+          "slot": "Main",
+          "description": "Heavy style with Crit rate"
+        }
+      ]
+    }
+  ]
+}
+]

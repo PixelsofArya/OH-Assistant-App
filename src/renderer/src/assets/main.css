@@ -1,0 +1,32 @@
+/* 1. Global Reset & Body Styles */
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #0b0b10; /* Deep, gritty dark background */
+  color: #e0e0e0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  overflow: hidden !important; /* Strictly locks the screen and kills global scrollbars */
+  
+  /* Extra safety to hide scrollbars on different browser engines */
+  scrollbar-width: none; 
+  -ms-overflow-style: none; 
+}
+
+/* 2. Completely hide WebKit scrollbars globally just in case */
+html::-webkit-scrollbar, 
+body::-webkit-scrollbar, 
+#root::-webkit-scrollbar {
+  display: none;
+}
+
+/* 3. Hide scrollbars for specific scrollable containers but keep mouse-wheel functionality */
+.hide-scroll {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+.hide-scroll::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, and Electron */
+}
