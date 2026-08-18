@@ -26,7 +26,6 @@ nsis:
   uninstallDisplayName: ${productName}
   createDesktopShortcut: always
   deleteAppDataOnUninstall: true
-  include: "installer.nsh"
   
   # --- WIZARD CONFIGURATION ---
   oneClick: false
