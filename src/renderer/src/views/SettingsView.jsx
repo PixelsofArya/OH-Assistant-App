@@ -354,7 +354,7 @@ const SettingsView = () => {
         <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', fontSize: '14px', color: '#aaa' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <span>Application Version</span>
-            <span style={{ color: softBlue, fontWeight: 'bold' }}>v1.0.3</span>
+            <span style={{ color: softBlue, fontWeight: 'bold' }}>v1.0.4</span>
           </div>
         </div>
       </div>
