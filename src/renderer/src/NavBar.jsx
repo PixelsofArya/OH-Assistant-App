@@ -66,7 +66,7 @@ function NavBar() {
 
   const handleSupportClick = () => {
     // Your actual Ko-fi link
-    window.open('guns.lol/aryadeepbarai', '_blank');
+    window.open('https://guns.lol/aryadeepbarai', '_blank');
   };
 
   return (
