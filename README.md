@@ -12,8 +12,8 @@
     <img src="https://img.shields.io/github/v/release/PixelsofArya/OH-Assistant-App?style=for-the-badge&color=38bdf8" alt="Latest Release" />
   </a>
   <a href="https://github.com/PixelsofArya/OH-Assistant-App/blob/main/LICENSE">
-    <img src="https://img.shields.io/github/license/PixelsofArya/OH-Assistant-App?style=for-the-badge&color=f43f5e" alt="License" />
-  </a>
+  <img src="https://img.shields.io/github/license/PixelsofArya/OH-Assistant-App?style=for-the-badge&color=f43f5e&v=1" alt="License" />
+</a>
 </div>
 
 ---
