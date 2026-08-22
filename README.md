@@ -19,9 +19,12 @@
 ---
 
 ## ⚡ Features
-* **Built-in Timers:** Track loot and visional wheel timers effortlessly.
-* **Custom Overlays:** Non-intrusive desktop notifications.
-* **Frameless UI:** Runs quietly in your system tray to keep your screen uncluttered.
+* **In-Game Timers:** Track crucial game cycles with a built-in Loot Reset Timer and Visional Wheel Timer.
+* **Custom Reminders:** Easily configure custom reminder setups with background alarms and desktop notifications.
+* **Productivity Tools:** Access an integrated notepad, quick copy-paste clipboard and color text tool right from the app.
+* **Custom Frameless UI:** Dark-themed interface with built-in navigation and window controls.
+* **System Tray Integration:** Minimize directly to the system tray to keep your timers and reminders running quietly in the background.
+* **Auto-Update Engine:** Built-in update listener for seamless, automatic version delivery.
 
 <br>
 
