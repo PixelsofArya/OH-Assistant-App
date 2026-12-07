@@ -1,0 +1,34 @@
+{
+  "gunName": "MPS5 Primal Rage",
+  "category": "SMG",
+  "gunThumbnail": "MetaBuilds/guns/MPS5-Primal-Rage.webp",
+  "builds": [
+    {
+      "id": "primal-rage-aerial-hunt-low-hp-v1",
+      "buildName": "Aerial Hunt",
+      "thumbnail": "",
+      "deviants": [
+        { "name": "Butterfly's Emissary", "image": "Deviants/Butterfly's-Emissary.webp", "notes": "" }
+      ],
+      "mainWeaponCalibration": { "name": "SMG", "notes": "Assualt style with weapon dmg and crit rate" },
+      "mainWeaponMod": { "name": "Shoot Out", "notes": "", "suffix": "Fast Gunner" },
+      "secondaryWeapon": {
+        "weapon": { "name": "PDW90 Holographic Resonance", "category": "SMG", "image": "MetaBuilds/guns/PDW90-Holographic-Resonance.webp" },
+        "calibration": { "name": "SMG", "notes": "Heavy style with weapon dmg and crit rate" },
+        "mod": { "name": "Vulnerability Amplifier", "notes": "", "suffix": "The Bull's Eye" }
+      },
+      "meleeWeapon": {
+        "weapon": { "name": "Kukri", "category": "Melee", "image": "MetaBuilds/guns/Kukri.webp" },
+        "mod": { "name": "Any mod you prefer" }
+      },
+      "armorLoadout": [
+        { "armor": { "name": "Dark Resonance Helmet", "category": "Head", "image": "MetaBuilds/armours/Dark-Resonance-Helmet.webp", "notes": "", "hide": "Lunar Rabbit Fur" }, "mod": { "name": "Weapon Symphony", "notes": "", "suffix": "Lunar" } },
+        { "armor": { "name": "Dark Resonance Mask", "category": "Mask", "image": "MetaBuilds/armours/Dark-Resonance-Mask.webp", "notes": "", "hide": "Starfall Cowhide" }, "mod": { "name": "Blitzkrieg", "notes": "", "suffix": "Fast Gunner" } },
+        { "armor": { "name": "Charmed Mag Top", "category": "Top", "image": "MetaBuilds/armours/Charmed-Mag-Top.webp", "notes": "", "hide": "Lunar Rabbit Fur" }, "mod": { "name": "Rejuvenating", "notes": "", "suffix": "Lunar" } },
+        { "armor": { "name": "Savior Pants", "category": "Pants", "image": "MetaBuilds/armours/Savior-Pants.webp", "notes": "", "hide": "Wasteland Wolf Skin" }, "mod": { "name": "Deadshot", "notes": "", "suffix": "Aero" } },
+        { "armor": { "name": "Savior Gloves", "category": "Gloves", "image": "MetaBuilds/armours/Savior-Gloves.webp", "notes": "", "hide": "Lunar Rabbit Fur" }, "mod": { "name": "Crit Boost", "notes": "", "suffix": "Crescent" } },
+        { "armor": { "name": "Savior Shoes", "category": "Shoes", "image": "MetaBuilds/armours/Savior-Shoes.webp", "notes": "", "hide": "Lunar Rabbit Fur" }, "mod": { "name": "Rush Hour", "notes": "", "suffix": "Phantasmal" } }
+      ]
+    }
+  ]
+}

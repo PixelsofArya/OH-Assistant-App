@@ -1,0 +1,63 @@
+{
+  "gunName": "PDW90 Holographic Resonance",
+  "category": "SMG",
+  "gunThumbnail": "MetaBuilds/guns/PDW90-Holographic-Resonance.webp",
+  "builds": [
+    {
+      "id": "pdw90-silo-low-hp-v1",
+      "buildName": "SILO - Low HP",
+      "thumbnail": "",
+      "deviants": [
+        { "name": "Voodoo Doll", "image": "Deviants/Voodoo-Doll.webp", "notes": "" },
+        { "name": "Lonewolf's Whisper", "image": "Deviants/Lonewolf's-Whisper.webp", "notes": "" }
+      ],
+      "mainWeaponCalibration": { "name": "SMG", "notes": "Heavy or Assult style with weapon dmg and crit rate" },
+      "mainWeaponMod": { "name": "Vulnerability Amplifier", "notes": "", "suffix": "The Bull's Eye" },
+      "secondaryWeapon": {
+        "weapon": { "name": "MPS5 Primal Rage", "category": "SMG", "image": "MetaBuilds/guns/MPS5-Primal-Rage.webp" },
+        "calibration": { "name": "SMG", "notes": "Assult style with weapon dmg and crit rate or dmg" },
+        "mod": { "name": "Shooting Blitz", "notes": "", "suffix": "Fast Gunner" }
+      },
+      "meleeWeapon": {
+        "weapon": { "name": "Kukri", "category": "Melee", "image": "MetaBuilds/guns/Kukri.webp" },
+        "mod": { "name": "Any mod you prefer" }
+      },
+      "armorLoadout": [
+        { "armor": { "name": "Savior Hat", "category": "Head", "image": "MetaBuilds/armours/Savior-Hat.webp", "notes": "", "hide": "Lunar Rabbit Fur" }, "mod": { "name": "Fortune's Favor", "notes": "", "suffix": "Lunar" } },
+        { "armor": { "name": "Lonewolf Mask", "category": "Mask", "image": "MetaBuilds/armours/Lonewolf-Mask.webp", "notes": "", "hide": "Starfall Cowhide" }, "mod": { "name": "Targeted Strike", "notes": "", "suffix": "Violent" } },
+        { "armor": { "name": "Savior Jacket", "category": "Top", "image": "MetaBuilds/armours/Savior-Jacket.webp", "notes": "", "hide": "Wasteland Wolf Skin" }, "mod": { "name": "Rejuvenating", "notes": "", "suffix": "Lunar" } },
+        { "armor": { "name": "Savior Pants", "category": "Pants", "image": "MetaBuilds/armours/Savior-Pants.webp", "notes": "", "hide": "Wasteland Wolf Skin" }, "mod": { "name": "Deadshot", "notes": "", "suffix": "Aero" } },
+        { "armor": { "name": "Lonewolf Gloves", "category": "Gloves", "image": "MetaBuilds/armours/Lonewolf-Gloves.webp", "hide": "Any hide you prefer" }, "mod": { "name": "Crit Amplifier", "notes": "", "suffix": "Crescent" } },
+        { "armor": { "name": "Bloodstained Tracker Boots", "category": "Shoes", "image": "MetaBuilds/armours/Bloodstained-Tracker-Boots.webp", "notes": "", "hide": "Lunar Deer Hide" }, "mod": { "name": "Ruthless Reaper", "notes": "", "suffix": "Downstar" } }
+      ]
+    },
+    {
+      "id": "pdw90-boss-low-hp-v1",
+      "buildName": "BOSS - Low HP",
+      "thumbnail": "",
+      "deviants": [
+        { "name": "Voodoo Doll", "image": "Deviants/Voodoo-Doll.webp", "notes": "" },
+        { "name": "Lonewolf's Whisper", "image": "Deviants/Lonewolf's-Whisper.webp", "notes": "" }
+      ],
+      "mainWeaponCalibration": { "name": "SMG", "notes": "Heavy or Assult style with weapon dmg and crit rate" },
+      "mainWeaponMod": { "name": "Vulnerability Amplifier", "notes": "", "suffix": "The Bull's Eye" },
+      "secondaryWeapon": {
+        "weapon": { "name": "MPS5 Primal Rage", "category": "SMG", "image": "MetaBuilds/guns/MPS5-Primal-Rage.webp" },
+        "calibration": { "name": "SMG", "notes": "Assult style with weapon dmg and crit rate or dmg" },
+        "mod": { "name": "Shooting Blitz", "notes": "", "suffix": "Fast Gunner" }
+      },
+      "meleeWeapon": {
+        "weapon": { "name": "Kukri", "category": "Melee", "image": "MetaBuilds/guns/Kukri.webp" },
+        "mod": { "name": "Any mod you prefer" }
+      },
+      "armorLoadout": [
+        { "armor": { "name": "Savior Hat", "category": "Head", "image": "MetaBuilds/armours/Savior-Hat.webp", "notes": "", "hide": "Lunar Rabbit Fur" }, "mod": { "name": "Fortune's Favor", "notes": "", "suffix": "Lunar" } },
+        { "armor": { "name": "Lonewolf Mask", "category": "Mask", "image": "MetaBuilds/armours/Lonewolf-Mask.webp", "notes": "", "hide": "Starfall Cowhide" }, "mod": { "name": "Targeted Strike", "notes": "", "suffix": "Violent" } },
+        { "armor": { "name": "Savior Jacket", "category": "Top", "image": "MetaBuilds/armours/Savior-Jacket.webp", "notes": "", "hide": "Wasteland Wolf Skin" }, "mod": { "name": "Rejuvenating", "notes": "", "suffix": "Lunar" } },
+        { "armor": { "name": "Savior Pants", "category": "Pants", "image": "MetaBuilds/armours/Savior-Pants.webp", "notes": "", "hide": "Wasteland Wolf Skin" }, "mod": { "name": "Deadshot", "notes": "", "suffix": "Aero" } },
+        { "armor": { "name": "Lonewolf Gloves", "category": "Gloves", "image": "MetaBuilds/armours/Lonewolf-Gloves.webp", "hide": "Any hide you prefer" }, "mod": { "name": "Crit Amplifier", "notes": "", "suffix": "Crescent" } },
+        { "armor": { "name": "Earthly Boots", "category": "Shoes", "image": "MetaBuilds/armours/Earthly-Boots.webp", "notes": "", "hide": "Lunar Deer Hide" }, "mod": { "name": "Rush Hour", "notes": "", "suffix": "Phantasmal" } }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "gunName": "Compound Bow The Burden of Betrayal",
+  "category": "Bow",
+  "gunThumbnail": "MetaBuilds/guns/Compound-Bow-The-Burden-of-Betrayal.webp",
+  "builds": [
+    {
+      "id": "compound-bow-the-burden-of-betrayal-silo-low-hp-v1",
+      "buildName": "SILO - Low Hp",
+      "thumbnail": "",
+      "deviants": [
+        { "name": "Butterfly's Emissary", "image": "Deviants/Butterfly's-Emissary.webp", "notes": "" }
+      ],
+      "mainWeaponCalibration": { "name": "Bow", "notes": "Portable style with crit dmg" },
+      "mainWeaponMod": { "name": "Multi Bounce", "notes": "", "suffix": "Bounce" },
+      "secondaryWeapon": {
+        "weapon": { "name": "AWS.338 Bullseye", "category": "Sniper", "image": "MetaBuilds/guns/AWS.338-Bullseye.webp" },
+        "calibration": { "name": "Sniper", "notes": "Rapid shot style with crit rate" },
+        "mod": { "name": "Vulnerability Amplifier", "notes": "", "suffix": "The Bull's Eye" }
+      },
+      "meleeWeapon": {
+        "weapon": { "name": "Kukri", "category": "Melee", "image": "MetaBuilds/guns/Kukri.webp" },
+        "mod": { "name": "Any mod you prefer" }
+      },
+      "armorLoadout": [
+        { "armor": { "name": "Treacherous Tides Helmet", "category": "Head", "image": "MetaBuilds/armours/Treacherous-Tides-Helmet.webp", "notes": "", "hide": "Lunar Rabbit Fur" }, "mod": { "name": "First Move Advantage", "notes": "", "suffix": "Lunar" } },
+        { "armor": { "name": "Savior Mask", "category": "Mask", "image": "MetaBuilds/armours/Savior-Mask.webp", "notes": "", "hide": "Starfall Cowhide" }, "mod": { "name": "Precision Bounce", "notes": "", "suffix": "Bounce" } },
+        { "armor": { "name": "Savior Jacket", "category": "Top", "image": "MetaBuilds/armours/Savior-Jacket.webp", "notes": "", "hide": "Lunar Rabbit Fur" }, "mod": { "name": "Rejuvenating", "notes": "", "suffix": "Lunar" } },
+        { "armor": { "name": "Sharp Blade Pants", "category": "Pants", "image": "MetaBuilds/armours/Sharp-Blade-Pants.webp", "notes": "", "hide": "Wasteland Wolf Skin" }, "mod": { "name": "Critical Surge", "notes": "", "suffix": "Aero" } },
+        { "armor": { "name": "Treacherous Tides Gloves", "category": "Gloves", "image": "MetaBuilds/armours/Treacherous-Tides-Gloves.webp", "notes": "", "hide": "Lunar Rabbit Fur" }, "mod": { "name": "Crit Amplifier", "notes": "", "suffix": "Aero" } },
+        { "armor": { "name": "Savior Shoes", "category": "Shoes", "image": "MetaBuilds/armours/Savior-Shoes.webp", "notes": "", "hide": "Lunar Rabbit Fur" }, "mod": { "name": "Rush Hour", "notes": "", "suffix": "Downstar" } }
+      ]
+    },
+    {
+      "id": "compound-bow-the-burden-of-betrayal-boss-low-hp-v1",
+      "buildName": "BOSS - Low Hp",
+      "thumbnail": "",
+      "deviants": [
+        { "name": "Butterfly's Emissary", "image": "Deviants/Butterfly's-Emissary.webp", "notes": "" }
+      ],
+      "mainWeaponCalibration": { "name": "Bow", "notes": "Portable style with crit dmg" },
+      "mainWeaponMod": { "name": "Multi Bounce", "notes": "", "suffix": "Bounce" },
+      "secondaryWeapon": {
+        "weapon": { "name": "AWS.338 Bullseye", "category": "Sniper", "image": "MetaBuilds/guns/AWS.338-Bullseye.webp" },
+        "calibration": { "name": "Sniper", "notes": "Rapid shot style with crit rate" },
+        "mod": { "name": "Vulnerability Amplifier", "notes": "", "suffix": "The Bull's Eye" }
+      },
+      "meleeWeapon": {
+        "weapon": { "name": "Kukri", "category": "Melee", "image": "MetaBuilds/guns/Kukri.webp" },
+        "mod": { "name": "Any mod you prefer" }
+      },
+      "armorLoadout": [
+        { "armor": { "name": "Treacherous Tides Helmet", "category": "Head", "image": "MetaBuilds/armours/Treacherous-Tides-Helmet.webp", "notes": "", "hide": "Lunar Rabbit Fur" }, "mod": { "name": "Precise Strike", "notes": "", "suffix": "Lunar" } },
+        { "armor": { "name": "Savior Mask", "category": "Mask", "image": "MetaBuilds/armours/Savior-Mask.webp", "notes": "", "hide": "Starfall Cowhide" }, "mod": { "name": "Targeted Strike", "notes": "", "suffix": "Violent" } },
+        { "armor": { "name": "Savior Jacket", "category": "Top", "image": "MetaBuilds/armours/Savior-Jacket.webp", "notes": "", "hide": "Lunar Rabbit Fur" }, "mod": { "name": "Rejuvenating", "notes": "", "suffix": "Lunar" } },
+        { "armor": { "name": "Sharp Blade Pants", "category": "Pants", "image": "MetaBuilds/armours/Sharp-Blade-Pants.webp", "notes": "", "hide": "Wasteland Wolf Skin" }, "mod": { "name": "Deadshot", "notes": "", "suffix": "Downstar" } },
+        { "armor": { "name": "Treacherous Tides Gloves", "category": "Gloves", "image": "MetaBuilds/armours/Treacherous-Tides-Gloves.webp", "notes": "", "hide": "Lunar Rabbit Fur" }, "mod": { "name": "Crit Amplifier", "notes": "", "suffix": "Aero" } },
+        { "armor": { "name": "Savior Shoes", "category": "Shoes", "image": "MetaBuilds/armours/Savior-Shoes.webp", "notes": "", "hide": "Lunar Rabbit Fur" }, "mod": { "name": "Rush Hour", "notes": "", "suffix": "Downstar" } }
+      ]
+    }
+  ]
+}

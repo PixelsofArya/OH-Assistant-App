@@ -1,5 +1,6 @@
 import { app, shell, BrowserWindow, ipcMain, Notification, Tray, Menu, nativeImage, session } from 'electron'
 import { join } from 'path'
+import fs from 'fs'
 import { electronApp, optimizer, is } from '@electron-toolkit/utils'
 import { autoUpdater } from 'electron-updater'
 import icon from '../../resources/icon.ico?asset'
@@ -18,6 +19,22 @@ let splashWindow = null;
 let tray = null;
 let isQuitting = false; 
 let minimizeToTray = true; 
+
+// ==========================================
+// --- UPDATER CACHE CLEANUP ---
+// ==========================================
+function cleanUpUpdaterCache() {
+  try {
+    const localAppData = process.env.LOCALAPPDATA || join(app.getPath('appData'), '..', 'Local');
+    const updaterDirPath = join(localAppData, 'oh-assistant-updater');
+    
+    if (fs.existsSync(updaterDirPath)) {
+      fs.rmSync(updaterDirPath, { recursive: true, force: true });
+    }
+  } catch (error) {
+    // Silently ignore if Windows is actively holding a file lock
+  }
+}
 
 // ==========================================
 // --- SPLASH SCREEN WINDOW ---
@@ -153,9 +170,9 @@ function createSplashScreen() {
 function createWindow(isHidden = false) {
   mainWindow = new BrowserWindow({
     width: 1000,
-    height: 650,
+    height: 700,
     minWidth: 1000,
-    minHeight: 650,
+    minHeight: 700,
     title: 'OH Assistant',
     icon: icon,
     frame: false,
@@ -209,6 +226,9 @@ function createWindow(isHidden = false) {
 }
 
 app.whenReady().then(() => {
+  // Sweep leftover updater cache files
+  cleanUpUpdaterCache();
+
   app.setAppUserModelId('com.ohassistant.app');
   electronApp.setAppUserModelId('com.ohassistant.app');
 
@@ -296,7 +316,7 @@ app.whenReady().then(() => {
   }
 
   // Listener when user clicks 'Update Ready' in React Navbar
-// ==========================================
+  // ==========================================
   // --- RESTART & INSTALL HANDLER ---
   // ==========================================
   ipcMain.on('restart-and-install', () => {

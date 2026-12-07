@@ -41,7 +41,11 @@ export default function HomeView({
   setNotifyLoot,   
   notifyVis,       
   setNotifyVis,
-  nudgeGameTime // <-- NEW PROP ACCEPTED HERE
+  nudgeGameTime,
+  echoWarCountdown,
+  isEchoWarActive,
+  notifyEchoWar,
+  setNotifyEchoWar // Added: prevents error when clicking Echo War toggle
 }) {
   
   return (
@@ -56,7 +60,7 @@ export default function HomeView({
             <p style={{ margin: '0', fontSize: '36px', color: softBlue, fontWeight: 'bold' }}>{inGameTime}</p>
           </div>
 
-          {/* --- NEW: QUICK SYNC CALIBRATION BUTTONS --- */}
+          {/* --- QUICK SYNC CALIBRATION BUTTONS --- */}
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '6px' }}>
             <span style={{ fontSize: '10px', color: '#555', textTransform: 'uppercase', letterSpacing: '1px', fontWeight: 'bold' }}>
               Sync Calibrate
@@ -92,8 +96,8 @@ export default function HomeView({
           <h3 style={{ margin: '0', color: '#e0e0e0', fontSize: '18px', display: 'flex', alignItems: 'center', gap: '8px' }}>
             🎡 Visional Timer
           </h3>
-          
-          {/* Notification Toggle Section */}
+
+          {/* DISABLED - ALWAYS ACTIVE: Original Notification Toggle
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', backgroundColor: '#0b0b10', padding: '6px 10px', borderRadius: '6px', border: '1px solid #2a2a35' }}>
             <span style={{ fontSize: '12px', color: notifyVis ? softBlue : '#888', fontWeight: 'bold' }}>
               {notifyVis ? 'ALERTS ON' : 'ALERTS OFF'}
@@ -104,11 +108,53 @@ export default function HomeView({
               tooltip="Toggle Visional Wheel Notifications"
             />
           </div>
+          */}
+
+          {/* NEW: Static 24/7 Badge */}
+          <div style={{ backgroundColor: 'rgba(93, 188, 210, 0.12)', padding: '5px 10px', borderRadius: '6px', border: `1px solid ${softBlue}` }}>
+            <span style={{ fontSize: '11px', color: softBlue, fontWeight: 'bold', letterSpacing: '0.5px' }}>
+              24/7 ACTIVE
+            </span>
+          </div>
         </div>
 
+        {/* DISABLED - ALWAYS ACTIVE: Original Countdown Row
         <div style={{ display: 'flex', justifyContent: 'space-between', color: '#aaa', fontSize: '15px', backgroundColor: '#0b0b10', padding: '12px', borderRadius: '6px', border: '1px solid #2a2a35' }}>
           <p style={{ margin: '0' }}>Status: <span style={{ color: isVisionalActive ? softBlue : softRed, fontWeight: 'bold' }}>{isVisionalActive ? 'Running' : 'Waiting'}</span></p>
           <p style={{ margin: '0' }}>{isVisionalActive ? 'Ends in:' : 'Starts in:'} <span style={{ color: '#fff', fontWeight: 'bold', marginLeft: '6px' }}>{visionalCountdown}</span></p>
+        </div>
+        */}
+
+        {/* NEW: Always Active Status Row */}
+        <div style={{ display: 'flex', justifyContent: 'space-between', color: '#aaa', fontSize: '15px', backgroundColor: '#0b0b10', padding: '12px', borderRadius: '6px', border: '1px solid #2a2a35' }}>
+          <p style={{ margin: '0' }}>Status: <span style={{ color: softBlue, fontWeight: 'bold' }}>Active</span></p>
+          <p style={{ margin: '0' }}>Schedule: <span style={{ color: '#fff', fontWeight: 'bold', marginLeft: '6px' }}>{visionalCountdown}</span></p>
+        </div>
+      </div>
+
+      {/* --- ECHO WAR TIMER --- */}
+      <div style={{ ...cardStyle, borderLeft: `4px solid ${isEchoWarActive ? softBlue : softRed}` }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '15px' }}>
+          <h3 style={{ margin: '0', color: '#e0e0e0', fontSize: '18px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+            🔫 Echo War Timer
+          </h3>
+          
+          {/* Notification Toggle Section */}
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', backgroundColor: '#0b0b10', padding: '6px 10px', borderRadius: '6px', border: '1px solid #2a2a35' }}>
+            <span style={{ fontSize: '12px', color: notifyEchoWar ? softBlue : '#888', fontWeight: 'bold' }}>
+              {notifyEchoWar ? 'ALERTS ON' : 'ALERTS OFF'}
+            </span>
+            <CompactToggle 
+              enabled={notifyEchoWar} 
+              onToggle={() => setNotifyEchoWar(!notifyEchoWar)} 
+              tooltip="Toggle Echo War Notifications"
+            />
+          </div>
+        </div>
+
+        <div style={{ display: 'flex', justifyContent: 'space-between', color: '#aaa', fontSize: '15px', backgroundColor: '#0b0b10', padding: '12px', borderRadius: '6px', border: '1px solid #2a2a35' }}>
+          <p style={{ margin: '0' }}>Status: <span style={{ color: isEchoWarActive ? softBlue : softRed, fontWeight: 'bold' }}>{isEchoWarActive ? 'Running' : 'Waiting'}</span></p>
+          <p style={{ margin: '0' }}>{isEchoWarActive ? 'Ends in:' : 'Starts in:'} <span style={{ color: '#fff', fontWeight: 'bold', marginLeft: '6px' }}>{echoWarCountdown}</span></p>
         </div>
       </div>
 
@@ -116,7 +162,7 @@ export default function HomeView({
       <div style={{ ...cardStyle, borderLeft: `4px solid ${softBlue}` }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '15px' }}>
           <h3 style={{ margin: '0', color: '#e0e0e0', fontSize: '18px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-            📦 Loot Resets
+            📦 Loot Reset Timer
           </h3>
           
           {/* Notification Toggle Section */}

@@ -1,6 +1,6 @@
 {
   "name": "oh-assistant",
-  "version": "1.0.4",
+  "version": "1.1.0",
   "description": "OH Assistant - Once Human Utility Suite",
   "main": "./out/main/index.js",
   "author": "OH Assistant",

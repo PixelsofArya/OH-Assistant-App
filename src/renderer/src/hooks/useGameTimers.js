@@ -28,10 +28,13 @@ const IN_GAME_HOUR_OFFSET = 0;
 export default function useGameTimers() {
   const [inGameTime, setInGameTime] = useState('Loading...');
   const [timeToLootReset, setTimeToLootReset] = useState(0);
-  const [timeToVisWheel, setTimeToVisWheel] = useState(0);
+  // const [timeToVisWheel, setTimeToVisWheel] = useState(0); // Disabled: Visional Wheel is now always active
+  const [timeToEchoWar, setTimeToEchoWar] = useState(0);
 
   const [nextLootTimeStr, setNextLootTimeStr] = useState('--:--');
-  const [isVisionalActive, setIsVisionalActive] = useState(false);
+  // const [isVisionalActive, setIsVisionalActive] = useState(false); // Disabled: Visional Wheel is now always active
+  const isVisionalActive = true;
+  const [isEchoWarActive, setIsEchoWarActive] = useState(false);
 
   // --- SETTINGS STATES ---
   const [notifyLoot, setNotifyLoot] = useState(() => {
@@ -44,20 +47,27 @@ export default function useGameTimers() {
     return saved !== null ? JSON.parse(saved) : true;
   });
 
-  // --- NEW: CALIBRATION OFFSET STATE ---
+  const [notifyEchoWar, setNotifyEchoWar] = useState(() => {
+    const saved = localStorage.getItem('oh-notify-echo-war');
+    return saved !== null ? JSON.parse(saved) : true;
+  });
+
+  // --- CALIBRATION OFFSET STATE ---
   const [offsetMs, setOffsetMs] = useState(() => {
     const saved = localStorage.getItem('oh-time-offset');
     return saved !== null ? parseInt(saved, 10) : 0;
   });
 
   const hasNotifiedLoot = useRef(false);
-  const hasNotifiedVis = useRef(false);
+  // const hasNotifiedVis = useRef(false); // Disabled: Visional Wheel is now always active
+  const hasNotifiedEchoWar = useRef(false);
 
   // --- AUTO-SAVERS ---
   useEffect(() => {
     localStorage.setItem('oh-notify-loot', JSON.stringify(notifyLoot));
     localStorage.setItem('oh-notify-vis', JSON.stringify(notifyVis));
-  }, [notifyLoot, notifyVis]);
+    localStorage.setItem('oh-notify-echo-war', JSON.stringify(notifyEchoWar));
+  }, [notifyLoot, notifyVis, notifyEchoWar]);
 
   useEffect(() => {
     localStorage.setItem('oh-time-offset', offsetMs.toString());
@@ -68,11 +78,11 @@ export default function useGameTimers() {
       const now = Date.now();
 
       // ==========================================
-      // 1. IN-GAME TIME & VISIONAL WHEEL ROOT
+      // 1. IN-GAME TIME ROOT
       // ==========================================
-      const virtualGameNow = now + offsetMs; 
+      const virtualGameNow = now + offsetMs;
       const elapsedSecondsForGameTime = (virtualGameNow - ANCHOR_TIME) / 1000;
-      
+
       const totalInGameMinutes = Math.floor(elapsedSecondsForGameTime / SEC_PER_IN_GAME_MIN);
 
       let rawHours = Math.floor(totalInGameMinutes / 60) + IN_GAME_HOUR_OFFSET;
@@ -101,24 +111,25 @@ export default function useGameTimers() {
       setNextLootTimeStr(nextLootDate.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }));
 
       // ==========================================
-      // 3. VISIONAL WHEEL
+      // SHARED IN-GAME DAY PROGRESS (Required by Echo War & Visional Wheel)
       // ==========================================
       const secondsInGameDay = 3600;
       let dayProgress = Math.floor(elapsedSecondsForGameTime) % secondsInGameDay;
       if (dayProgress < 0) dayProgress += secondsInGameDay;
 
-      const visOpenStart = 1350;
-      const visOpenEnd = 3150;
+      // ==========================================
+      // 3. VISIONAL WHEEL (DISABLED - ALWAYS ACTIVE)
+      // ==========================================
+      /*
+      const visOpenStart = 900;  // 06:00 AM
+      const visOpenEnd = 2700;   // 06:00 PM
 
       let currentVisCountdown = 0;
-      let isCurrentlyVisActive = false;
 
       if (dayProgress >= visOpenStart && dayProgress < visOpenEnd) {
-        isCurrentlyVisActive = true;
         setIsVisionalActive(true);
         currentVisCountdown = visOpenEnd - dayProgress;
       } else {
-        isCurrentlyVisActive = false;
         setIsVisionalActive(false);
         if (dayProgress < visOpenStart) {
           currentVisCountdown = visOpenStart - dayProgress;
@@ -127,19 +138,43 @@ export default function useGameTimers() {
         }
       }
       setTimeToVisWheel(currentVisCountdown);
+      */
+
+      // ==========================================
+      // 4. ECHO WAR (12:00 PM - 6:00 PM)
+      // ==========================================
+      const echoWarStart = 1800; // 12:00 PM
+      const echoWarEnd = 3600;   // 12:00 AM
+
+      let currentEchoWarCountdown = 0;
+
+      if (dayProgress >= echoWarStart && dayProgress < echoWarEnd) {
+        setIsEchoWarActive(true);
+        currentEchoWarCountdown = echoWarEnd - dayProgress;
+      } else {
+        setIsEchoWarActive(false);
+        if (dayProgress < echoWarStart) {
+          currentEchoWarCountdown = echoWarStart - dayProgress;
+        } else {
+          currentEchoWarCountdown = (secondsInGameDay - dayProgress) + echoWarStart;
+        }
+      }
+      setTimeToEchoWar(currentEchoWarCountdown);
 
       // ==========================================
       // --- AUDIO HELPER FUNCTION ---
       // ==========================================
       const playAlarmSound = () => {
+        const enableAudio = localStorage.getItem('armory_global_enable_audio') !== 'false';
+        if (!enableAudio) return; // Obey Master Switch
+
         try {
           const savedVol = localStorage.getItem('armory_alarm_volume');
           const volume = savedVol !== null ? parseFloat(savedVol) : 0.8;
-          
-          // 3. LOOK UP THE SOUND ID IN OUR NEW MAP!
+
           const savedSoundId = localStorage.getItem('armory_alarm_sound') || 'tuturu';
           const audioPath = SOUND_MAP[savedSoundId] || SOUND_MAP['tuturu'];
-          
+
           const audio = new Audio(audioPath);
           audio.volume = volume;
           audio.play();
@@ -151,14 +186,15 @@ export default function useGameTimers() {
       // ==========================================
       // --- NOTIFICATION TRIGGERS ---
       // ==========================================
+      const enableToasts = localStorage.getItem('armory_global_enable_toasts') !== 'false';
 
       // LOOT RESET
       if (notifyLoot) {
         if (currentLootCountdown <= 60 && currentLootCountdown >= 58) {
           if (!hasNotifiedLoot.current) {
             playAlarmSound();
-            if (window.api && window.api.sendNotification) {
-              window.api.sendNotification('OH Assistant', 'Loot resets in 1 minute!');
+            if (enableToasts && window.api && window.api.sendNotification) {
+              window.api.sendNotification('Loot Resets', 'in 1 minute!');
             }
             hasNotifiedLoot.current = true;
           }
@@ -167,13 +203,14 @@ export default function useGameTimers() {
         }
       }
 
-      // VISIONAL WHEEL
+      // VISIONAL WHEEL (DISABLED - ALWAYS ACTIVE)
+      /*
       if (notifyVis) {
-        if (inGameHours === 8 && inGameMins === 50) {
+        if (inGameHours === 5 && inGameMins === 50) {
           if (!hasNotifiedVis.current) {
             playAlarmSound();
-            if (window.api && window.api.sendNotification) {
-              window.api.sendNotification('OH Assistant', 'Visional Wheel is starting soon!');
+            if (enableToasts && window.api && window.api.sendNotification) {
+              window.api.sendNotification('Visional Wheel', 'is starting soon!');
             }
             hasNotifiedVis.current = true;
           }
@@ -181,12 +218,28 @@ export default function useGameTimers() {
           hasNotifiedVis.current = false;
         }
       }
+      */
+
+      // ECHO WAR
+      if (notifyEchoWar) {
+        if (inGameHours === 11 && inGameMins === 50) {
+          if (!hasNotifiedEchoWar.current) {
+            playAlarmSound();
+            if (enableToasts && window.api && window.api.sendNotification) {
+              window.api.sendNotification('Echo War', 'is starting soon!');
+            }
+            hasNotifiedEchoWar.current = true;
+          }
+        } else {
+          hasNotifiedEchoWar.current = false;
+        }
+      }
     };
 
     updateClock();
     const intervalId = setInterval(updateClock, 1000);
     return () => clearInterval(intervalId);
-  }, [notifyLoot, notifyVis, offsetMs]);
+  }, [notifyLoot, notifyEchoWar, offsetMs]); // Removed notifyVis while disabled
 
   const formatSeconds = (totalSeconds) => {
     const h = Math.floor(totalSeconds / 3600);
@@ -202,13 +255,18 @@ export default function useGameTimers() {
   return {
     inGameTime,
     lootCountdown: formatSeconds(timeToLootReset),
-    visionalCountdown: formatSeconds(timeToVisWheel),
+    // visionalCountdown: formatSeconds(timeToVisWheel), // Disabled: Visional Wheel is now always active
+    visionalCountdown: 'Always Active',
     isVisionalActive,
+    echoWarCountdown: formatSeconds(timeToEchoWar),
+    isEchoWarActive,
     nextLootTime: nextLootTimeStr,
     notifyLoot,
     setNotifyLoot,
     notifyVis,
     setNotifyVis,
+    notifyEchoWar,
+    setNotifyEchoWar,
     nudgeGameTime
   };
 }

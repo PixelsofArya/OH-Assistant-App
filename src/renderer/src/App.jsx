@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useLayoutEffect, useRef } from 'react'
 import NavBar from './NavBar'
 import useGameTimers from './hooks/useGameTimers'
 
@@ -11,6 +11,8 @@ import ResourcesView from './views/ResourcesView'
 import RefillView from './views/RefillView'
 import ToolsView from './views/ToolsView'
 import SettingsView from './views/SettingsView'
+import GalleryView from './views/GalleryView'
+import AboutView from './views/AboutView'
 
 const SidebarItem = ({ icon, label, isActive, onClick, isComingSoon }) => (
   <div 
@@ -27,33 +29,31 @@ const SidebarItem = ({ icon, label, isActive, onClick, isComingSoon }) => (
       borderLeft: isActive ? '4px solid #5dbcd2' : '4px solid transparent',
       color: isActive ? '#5dbcd2' : '#aaa',
       transition: 'all 0.2s ease',
-      position: 'relative', // Allows absolute overlay for the SOON badge
+      position: 'relative', 
       overflow: 'hidden'
     }}
     onMouseEnter={(e) => !isActive && !isComingSoon && (e.currentTarget.style.color = '#fff')}
     onMouseLeave={(e) => !isActive && !isComingSoon && (e.currentTarget.style.color = '#aaa')}
   >
-    {/* Icon & Label Container (Blurred & dimmed if Coming Soon) */}
     <div style={{ 
       display: 'flex', 
       alignItems: 'center', 
       gap: '12px',
-      filter: isComingSoon ? 'blur(1.5px)' : 'none', // Gives the tab name a blurred locked effect
-      opacity: isComingSoon ? 0.35 : 1, // Dims the text underneath
+      filter: isComingSoon ? 'blur(1.5px)' : 'none', 
+      opacity: isComingSoon ? 0.35 : 1, 
       userSelect: 'none',
-      whiteSpace: 'nowrap' // Prevents text from ever wrapping onto two lines
+      whiteSpace: 'nowrap' 
     }}>
       <span style={{ fontSize: '20px' }}>{icon}</span>
       <span style={{ fontSize: '15px', fontWeight: isActive ? '700' : '600' }}>{label}</span>
     </div>
 
-    {/* Overlay SOON Badge */}
     {isComingSoon && (
       <span style={{ 
         position: 'absolute',
         right: '12px',
         fontSize: '10px', 
-        backgroundColor: '#111118', // Solid dark bg overlays cleanly on top of blurred text
+        backgroundColor: '#111118', 
         border: '1px solid #e06c75', 
         color: '#e06c75', 
         padding: '2px 8px', 
@@ -71,7 +71,11 @@ const SidebarItem = ({ icon, label, isActive, onClick, isComingSoon }) => (
 
 function App() {
   const [activeTab, setActiveTab] = useState('home');
+  
+  // This state tracks "refresh counters" so we can force a view to reset
+  const [resetKeys, setResetKeys] = useState({}); 
 
+  const mainScrollRef = useRef(null);
   const timerData = useGameTimers();
 
   useEffect(() => {
@@ -84,6 +88,35 @@ function App() {
     }
   }, []);
 
+  // Reset scroll to top whenever switching tabs or re-clicking the active tab
+  useLayoutEffect(() => {
+    if (mainScrollRef.current) {
+      mainScrollRef.current.scrollTop = 0;
+    }
+  }, [activeTab, resetKeys]);
+
+  // --- SMART NAVIGATION LOGIC ---
+  const handleNavClick = (tabId) => {
+    if (activeTab === tabId) {
+      // User clicked the tab they are ALREADY on -> Trigger a Reset!
+      if (tabId === 'tools') {
+        sessionStorage.removeItem('savedActiveTool');
+      } else if (tabId === 'builds') {
+        sessionStorage.removeItem('savedMetaGun');
+        sessionStorage.removeItem('savedMetaBuild');
+      }
+      
+      // Updating the key forces React to completely unmount and remount the component
+      setResetKeys(prev => ({
+        ...prev,
+        [tabId]: (prev[tabId] || 0) + 1
+      }));
+    } else {
+      // Otherwise, just switch tabs normally
+      setActiveTab(tabId);
+    }
+  };
+
   return (
     <div style={{ height: '100vh', display: 'flex', flexDirection: 'column', backgroundColor: '#0b0b10', color: '#e0e0e0', overflow: 'hidden' }}>
       <NavBar />
@@ -92,52 +125,68 @@ function App() {
         
         {/* SIDEBAR NAVIGATION */}
         <div style={{ width: '220px', backgroundColor: '#111118', borderRight: '1px solid #2a2a35', display: 'flex', flexDirection: 'column', paddingTop: '20px', paddingBottom: '20px', flexShrink: 0 }}>
-          <SidebarItem icon="🕒" label="Dashboard" isActive={activeTab === 'home'} onClick={() => setActiveTab('home')} />
-          <SidebarItem icon="⏰" label="Scheduler" isActive={activeTab === 'scheduler'} onClick={() => setActiveTab('scheduler')} />
-          <SidebarItem icon="🛠️" label="Tools" isActive={activeTab === 'tools'} onClick={() => setActiveTab('tools')} />
-          <SidebarItem icon="📋" label="Tasks" isActive={activeTab === 'tasks'} onClick={() => setActiveTab('tasks')} />
+          <SidebarItem icon="🕒" label="Dashboard" isActive={activeTab === 'home'} onClick={() => handleNavClick('home')} />
+          <SidebarItem icon="⏰" label="Scheduler" isActive={activeTab === 'scheduler'} onClick={() => handleNavClick('scheduler')} />
+          <SidebarItem icon="🛠️" label="Tools" isActive={activeTab === 'tools'} onClick={() => handleNavClick('tools')} />
+          <SidebarItem icon="📋" label="Tasks" isActive={activeTab === 'tasks'} onClick={() => handleNavClick('tasks')} />
+          {/* <SidebarItem icon="⚔️" label="Meta Builds" isActive={activeTab === 'builds'} isComingSoon={true} /> */}
+          <SidebarItem icon="🖼️" label="Gallery" isActive={activeTab === 'gallery'} onClick={() => handleNavClick('gallery')} />
           <SidebarItem icon="⚔️" label="Meta Builds" isActive={activeTab === 'builds'} isComingSoon={true} />
-          <SidebarItem icon="📦" label="Resources" isActive={activeTab === 'resources'} isComingSoon={true} />
-          <SidebarItem icon="⛽" label="Refill Planner" isActive={activeTab === 'refill'} isComingSoon={true} />
-          <SidebarItem icon="🖼️" label="Gallery" isActive={activeTab === 'gallery'} isComingSoon={true} />
+          {/* <SidebarItem icon="📦" label="Resources" isActive={activeTab === 'resources'} isComingSoon={true} />
+          <SidebarItem icon="⛽" label="Refill Planner" isActive={activeTab === 'refill'} isComingSoon={true} /> */}
           
           <div style={{ flex: 1 }} /> 
-          <SidebarItem icon="⚙️" label="Settings" isActive={activeTab === 'settings'} onClick={() => setActiveTab('settings')} />
+          <SidebarItem icon="⚙️" label="Settings" isActive={activeTab === 'settings'} onClick={() => handleNavClick('settings')} />
+          <SidebarItem icon="ℹ️" label="About" isActive={activeTab === 'about'} onClick={() => handleNavClick('about')} />
         </div>
 
         {/* MAIN CONTENT AREA */}
-        <div className="hide-scroll" style={{ flex: 1, padding: '30px', overflowY: 'auto' }}>
-           <div style={{ display: activeTab === 'home' ? 'block' : 'none' }}>
-             <HomeView {...timerData} />
-           </div>
-           
-           <div style={{ display: activeTab === 'scheduler' ? 'block' : 'none' }}>
-             <SchedulerView />
-           </div>
-           
-           <div style={{ display: activeTab === 'tools' ? 'block' : 'none' }}>
-             <ToolsView />
-           </div>
-           
-           <div style={{ display: activeTab === 'tasks' ? 'block' : 'none' }}>
-             <TasksView />
-           </div>
-           
-           <div style={{ display: activeTab === 'builds' ? 'block' : 'none' }}>
-             <BuildsView />
-           </div>
-           
-           <div style={{ display: activeTab === 'resources' ? 'block' : 'none' }}>
-             <ResourcesView />
-           </div>
-           
-           <div style={{ display: activeTab === 'refill' ? 'block' : 'none' }}>
-             <RefillView />
-           </div>
-           
-           <div style={{ display: activeTab === 'settings' ? 'block' : 'none' }}>
-             <SettingsView />
-           </div>
+        <div
+          ref={mainScrollRef}
+          className="hide-scroll"
+          style={{ flex: 1, overflowY: 'auto', padding: activeTab === 'about' ? '0px' : '25px' }}
+        >
+          <div style={{ display: activeTab === 'home' ? 'block' : 'none' }}>
+            <HomeView {...timerData} />
+          </div>
+          
+          <div style={{ display: activeTab === 'scheduler' ? 'block' : 'none' }}>
+            <SchedulerView />
+          </div>
+          
+          <div style={{ display: activeTab === 'tools' ? 'block' : 'none' }}>
+            {/* The key prop allows us to forcefully refresh the view from scratch */}
+            <ToolsView key={`tools-${resetKeys.tools || 0}`} />
+          </div>
+          
+          <div style={{ display: activeTab === 'tasks' ? 'block' : 'none' }}>
+            <TasksView />
+          </div>
+          
+          <div style={{ display: activeTab === 'builds' ? 'block' : 'none' }}>
+            {/* The key prop allows us to forcefully refresh the view from scratch */}
+            <BuildsView key={`builds-${resetKeys.builds || 0}`} />
+          </div>
+          
+          <div style={{ display: activeTab === 'settings' ? 'block' : 'none' }}>
+            <SettingsView />
+          </div>
+
+          <div style={{ padding: '0px', display: activeTab === 'about' ? 'block' : 'none' }}>
+            <AboutView />
+          </div>
+
+          <div style={{ display: activeTab === 'gallery' ? 'block' : 'none' }}>
+            <GalleryView />
+          </div>
+
+          <div style={{ display: activeTab === 'resources' ? 'block' : 'none' }}>
+            <ResourcesView />
+          </div>
+
+          <div style={{ display: activeTab === 'refill' ? 'block' : 'none' }}>
+            <RefillView />
+          </div>
         </div>
       </div>
     </div>
